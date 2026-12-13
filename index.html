@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGNAL FORGE — Faceless Digital Kits</title>
+<meta name="description" content="Two faceless digital kits for local service businesses and solopreneurs. Pay USDC on Base. Instant download. No account, no KYC.">
+<style>
+  :root{
+    --bg:#05070d; --panel:#0b1020; --panel2:#0f1730; --line:rgba(34,211,238,.22);
+    --fg:#dbe7f3; --muted:#8ea3bb; --cyan:#22d3ee; --blue:#3b82f6; --purple:#a855f7;
+    --danger:#f87171; --ok:#34d399;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.55;
+    background-image:radial-gradient(circle at 12% 8%,rgba(59,130,246,.16),transparent 34%),
+      radial-gradient(circle at 88% 4%,rgba(168,85,247,.14),transparent 30%),
+      radial-gradient(circle at 50% 100%,rgba(34,211,238,.10),transparent 40%);}
+  a{color:var(--cyan)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header.top{padding:26px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--fg);font-weight:800;letter-spacing:.12em;font-size:15px}
+  .brand .mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#041018;font-size:18px;box-shadow:0 0 24px rgba(34,211,238,.35)}
+  .brand small{display:block;font-size:10px;letter-spacing:.18em;color:var(--muted);font-weight:600}
+  .pill{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);border:1px solid var(--line);padding:7px 10px;border-radius:999px;background:rgba(34,211,238,.06)}
+  .hero{padding:64px 0 30px}
+  .kicker{color:var(--cyan);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+  h1{font-size:clamp(34px,6vw,62px);line-height:1.02;letter-spacing:-.03em;margin:0 0 18px}
+  h1 span{background:linear-gradient(90deg,var(--cyan),var(--blue) 45%,var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:clamp(16px,2.1vw,19px);color:#a9bcd0;max-width:760px;margin:0 0 24px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--cyan);background:rgba(34,211,238,.10);color:#d9fbff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.02em;cursor:pointer}
+  .btn:hover{background:rgba(34,211,238,.18)}
+  .btn.secondary{border-color:rgba(148,163,184,.35);background:rgba(148,163,184,.06);color:var(--fg)}
+  .btn.primary{background:linear-gradient(135deg,var(--cyan),var(--blue));border-color:transparent;color:#041018}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;padding:26px 0 10px}
+  .card{background:linear-gradient(180deg,rgba(15,23,48,.96),rgba(11,16,32,.96));border:1px solid var(--line);border-radius:18px;padding:24px;position:relative;overflow:hidden}
+  .card:before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--purple));opacity:.8}
+  .card .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);margin-bottom:10px}
+  .card h2{font-size:22px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+  .card p{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .price{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:0 0 12px}
+  .price small{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:0}
+  ul{margin:0 0 18px 18px;color:#b7c7d9;font-size:14px}
+  li{margin:5px 0}
+  .foot-note{font-size:12px;color:#6f8299;border-top:1px solid rgba(148,163,184,.16);padding-top:14px;margin-top:18px}
+  section{padding:44px 0;border-top:1px solid rgba(148,163,184,.14)}
+  h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.02em;margin:0 0 10px}
+  .sub{color:var(--muted);max-width:760px;margin:0 0 22px}
+  .check{background:rgba(11,16,32,.92);border:1px solid var(--line);border-radius:18px;padding:24px}
+  .check h3{margin:0 0 10px;font-size:18px}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:14px 0}
+  .wallet{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#070b14;border:1px solid rgba(34,211,238,.25);border-radius:12px;padding:12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;word-break:break-all}
+  .wallet code{color:var(--cyan)}
+  .amount{font-size:24px;font-weight:800;color:var(--ok)}
+  input[type=text]{width:100%;padding:13px 14px;border-radius:10px;border:1px solid rgba(148,163,184,.35);background:#070b14;color:var(--fg);font-size:14px;outline:none}
+  input[type=text]:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.12)}
+  label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+  .status{margin-top:14px;font-size:14px;padding:12px 14px;border-radius:10px;border:1px solid rgba(148,163,184,.25);background:rgba(148,163,184,.05);color:#c7d4e3}
+  .status.err{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08);color:#fecaca}
+  .status.ok{border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.08);color:#bbf7d0}
+  .download{display:none;margin-top:14px}
+  .download.show{display:block}
+  .small{font-size:12px;color:#7d90a8}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .box{background:rgba(11,16,32,.8);border:1px solid rgba(148,163,184,.16);border-radius:14px;padding:18px}
+  .box h3{margin:0 0 8px;font-size:16px;color:var(--cyan)}
+  .box p{margin:0;font-size:14px;color:var(--muted)}
+  footer{padding:34px 0 60px;color:#6f8299;font-size:12px;border-top:1px solid rgba(148,163,184,.14);margin-top:30px}
+  .warn{color:#fcd34d}
+  @media(max-width:600px){header.top{align-items:flex-start;flex-direction:column}.hero{padding-top:42px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#">
+      <span class="mark">◈</span>
+      <span>SIGNAL FORGE<small>Faceless Digital Kits</small></span>
+    </a>
+    <span class="pill">USDC on Base · Instant download</span>
+  </header>
+
+  <section class="hero">
+    <div class="kicker">// ZERO-KYC DIGITAL STORE</div>
+    <h1>Two faceless kits.<br><span>No account. No KYC.</span></h1>
+    <p class="lede">Practical templates and systems for local service businesses and solopreneurs. Pick a kit, send USDC on Base, paste the transaction ID, and get the ZIP instantly.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#checkout">Go to checkout</a>
+      <a class="btn secondary" href="#products">See the kits</a>
+    </div>
+  </section>
+
+  <section id="products">
+    <h2>The kits</h2>
+    <p class="sub">Educational/template products only. They are not done-for-you services, financial advice, or income guarantees.</p>
+    <div class="grid">
+      <article class="card">
+        <div class="tag">Kit 01 · $19 USDC</div>
+        <h2>Local SEO Audit Template</h2>
+        <p>A fill-in four-pillar audit worksheet for any local business. Speed, keywords, Google Business Profile, and competitor gaps.</p>
+        <div class="price">$19 <small>USDC</small></div>
+        <ul>
+          <li>Speed / Core Web Vitals checklist</li>
+          <li>Local keyword and Google Business Profile prompts</li>
+          <li>Competitor gap worksheet</li>
+          <li>Branded report header and a finished sample pass</li>
+        </ul>
+        <button class="btn" data-buy="local-seo-audit-template">Buy $19 USDC</button>
+      </article>
+
+      <article class="card">
+        <div class="tag">Kit 02 · $49 USDC</div>
+        <h2>Agency White-Label Kit</h2>
+        <p>The lead-gen and audit system, re-sellable under your own agency name. Report template, outbound scripts, and a brand kit.</p>
+        <div class="price">$49 <small>USDC</small></div>
+        <ul>
+          <li>Branded report header with logo placeholder</li>
+          <li>Outbound script library (batched, paste-ready)</li>
+          <li>Signal Forge brand kit + storefront template</li>
+          <li>License to re-sell under your own brand</li>
+        </ul>
+        <button class="btn" data-buy="agency-white-label-kit">Buy $49 USDC</button>
+      </article>
+    </div>
+    <div class="foot-note">Templates/systems only. You are responsible for client work, outreach compliance (CAN-SPAM/TCPA/local rules), and the accuracy of any audit or claim you make. No income or ranking guarantee.</div>
+  </section>
+
+  <section id="checkout">
+    <h2>Checkout</h2>
+    <p class="sub">Choose a kit, send exactly the listed amount in USDC on Base, then paste the transaction ID. The page verifies the payment on-chain and shows the download link.</p>
+
+    <div class="check">
+      <div class="row">
+        <div style="flex:1 1 320px">
+          <label for="product">Selected kit</label>
+          <input id="product" type="text" value="local-seo-audit-template" readonly>
+        </div>
+        <div style="flex:1 1 220px">
+          <label for="amount">Amount due</label>
+          <div class="amount" id="amount">19.00 USDC</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="wallet" style="flex:1 1 520px">
+          <span>Send to:</span>
+          <code id="wallet">0x77b12b6eaa45fb0c90e4071fcd11B19E3A56De8c</code>
+          <button class="btn secondary" id="copy-wallet" type="button">Copy address</button>
+        </div>
+        <div style="flex:1 1 220px">
+          <button class="btn secondary" id="copy-amount" type="button">Copy amount</button>
+        </div>
+      </div>
+
+      <div class="small" style="margin:14px 0">Network: Base. Token: USDC. Use a direct transfer if your wallet/exchange supports it. Save the transaction ID.</div>
+
+      <form id="payform" style="margin-top:18px">
+        <label for="txid">Transaction ID / TXID</label>
+        <input id="txid" type="text" placeholder="0x…" required autocomplete="off" spellcheck="false">
+        <div class="row" style="margin-top:14px">
+          <button class="btn primary" id="verify" type="submit">Verify &amp; show download</button>
+          <button class="btn secondary" id="reset" type="button">Reset</button>
+        </div>
+      </form>
+
+      <div id="status" class="status" role="status" aria-live="polite">Waiting for a transaction ID.</div>
+      <div id="download" class="download">
+        <a class="btn primary" id="download-link" href="#" download>Download ZIP</a>
+        <div class="small" style="margin-top:10px">Payment verified on-chain. Keep this page/tab until the download finishes.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Before you send</h2>
+    <div class="two">
+      <div class="box">
+        <h3>1. Check the network</h3>
+        <p>The address is for Base mainnet. If your wallet shows Ethereum mainnet, Polygon, or another chain, stop and switch.</p>
+      </div>
+      <div class="box">
+        <h3>2. Check the amount</h3>
+        <p>Send exactly 19.00 or 49.00 USDC. Sending more is usually fine for verification; sending less will not unlock the kit.</p>
+      </div>
+      <div class="box">
+        <h3>3. Save the TXID</h3>
+        <p>After the transaction confirms, copy the full transaction ID from your wallet or Basescan. Paste it above.</p>
+      </div>
+      <div class="box">
+        <h3>4. If it fails</h3>
+        <p>The payment is still on-chain. Check that the TXID is complete, that it went to this wallet, and that the amount is correct. Try again; the page does not charge you twice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What you are buying</h2>
+    <div class="two">
+      <div class="box">
+        <h3>Digital files only</h3>
+        <p>No shipping, no account, no coaching, no custom audit. You get a ZIP with the templates/files included in the kit.</p>
+      </div>
+      <div class="box">
+        <h3>Instant after verification</h3>
+        <p>The download link appears after the page sees a matching USDC transfer on Base. If the page is offline, wait and retry; the payment is not lost.</p>
+      </div>
+      <div class="box">
+        <h3>Faceless brand</h3>
+        <p>The store uses a brand name, not a personal name. Payment goes to a self-custody wallet. No account or KYC is required to buy.</p>
+      </div>
+      <div class="box">
+        <h3>Honest limits</h3>
+        <p>These are templates/systems. They do not guarantee leads, rankings, sales, or income. You must use them lawfully and responsibly.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    SIGNAL FORGE · faceless digital kits · USDC on Base.<br>
+    Educational/template content only. Not financial, legal, or tax advice. No income guarantee. You are responsible for your own use, compliance, and client work.<br>
+    If verification fails, check the transaction on Basescan. The payment is on-chain; this page only confirms it.
+  </footer>
+</div>
+
+<script>
+(() => {
+  const WALLET = "0x77b12b6eaa45fb0c90e4071fcd11B19E3A56De8c";
+  const RPC = "https://mainnet.base.org";
+  const USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
+  const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+
+  const PRODUCTS = {
+    "local-seo-audit-template": { title: "Local SEO Audit Template", price: 19, file: "downloads/seo-audit-template.zip" },
+    "agency-white-label-kit": { title: "Agency White-Label Kit", price: 49, file: "downloads/agency-white-label-kit.zip" }
+  };
+
+  const $ = (id) => document.getElementById(id);
+  let selected = "local-seo-audit-template";
+  let busy = false;
+
+  function setStatus(msg, kind = "") {
+    const el = $("status");
+    el.textContent = msg;
+    el.className = "status" + (kind ? " " + kind : "");
+  }
+
+  function selectProduct(slug) {
+    if (!PRODUCTS[slug]) return;
+    selected = slug;
+    const p = PRODUCTS[slug];
+    $("product").value = slug;
+    $("amount").textContent = p.price.toFixed(2) + " USDC";
+    $("download").classList.remove("show");
+    $("download-link").href = "#";
+    setStatus("Kit selected: " + p.title + ". Send the amount above, then paste the TXID.");
+  }
+
+  document.querySelectorAll("[data-buy]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectProduct(btn.getAttribute("data-buy"));
+      $("checkout").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  $("copy-wallet").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(WALLET);
+      $("copy-wallet").textContent = "Copied!";
+      setTimeout(() => { $("copy-wallet").textContent = "Copy address"; }, 1600);
+    } catch {
+      $("copy-wallet").textContent = "Copy failed";
+    }
+  });
+
+  $("copy-amount").addEventListener("click", async () => {
+    const p = PRODUCTS[selected];
+    try {
+      await navigator.clipboard.writeText(p.price.toFixed(2) + " USDC");
+      $("copy-amount").textContent = "Copied!";
+      setTimeout(() => { $("copy-amount").textContent = "Copy amount"; }, 1600);
+    } catch {
+      $("copy-amount").textContent = "Copy failed";
+    }
+  });
+
+  $("reset").addEventListener("click", () => {
+    $("txid").value = "";
+    $("download").classList.remove("show");
+    setStatus("Waiting for a transaction ID.");
+  });
+
+  async function rpc(method, params) {
+    const res = await fetch(RPC, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params })
+    });
+    const json = await res.json();
+    if (json.error) throw new Error(json.error.message || "RPC error");
+    return json.result;
+  }
+
+  function directTransfer(input) {
+    if (!input || !input.toLowerCase().startsWith("0xa9059cbb")) return null;
+    const recipient = "0x" + input.slice(10, 74).slice(-40).toLowerCase();
+    const amount = BigInt("0x" + input.slice(74));
+    return { recipient, amount };
+  }
+
+  async function verifyTx(txid, priceUsdc) {
+    const tx = await rpc("eth_getTransactionByHash", [txid]);
+    if (!tx) return { ok: false, msg: "Transaction not found. Check the TXID and try again." };
+
+    const needed = BigInt(Math.floor(priceUsdc * 1_000_000));
+    const to = (tx.to || "").toLowerCase();
+    const direct = directTransfer(tx.input || "");
+
+    if (to === USDC.toLowerCase() && direct && direct.recipient === WALLET.toLowerCase() && direct.amount >= needed) {
+      return { ok: true, method: "direct" };
+    }
+
+    const block = tx.blockNumber;
+    const logs = await rpc("eth_getLogs", [{
+      fromBlock: block,
+      toBlock: block,
+      topics: [TRANSFER_TOPIC, null, WALLET.toLowerCase()]
+    }]);
+
+    for (const log of logs || []) {
+      if ((log.transactionHash || "").toLowerCase() !== txid.toLowerCase()) continue;
+      if (BigInt("0x" + log.data) >= needed) return { ok: true, method: "log" };
+    }
+
+    return { ok: false, msg: "No matching USDC payment to this wallet was found in that transaction. Check the amount, recipient, and TXID." };
+  }
+
+  $("payform").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    const txid = $("txid").value.trim();
+    if (!/^0x[0-9a-fA-F]{64}$/.test(txid)) {
+      setStatus("Enter a full 0x transaction ID (64 hex characters).", "err");
+      return;
+    }
+    busy = true;
+    $("verify").disabled = true;
+    setStatus("Checking Base for a matching USDC transfer…");
+    try {
+      const p = PRODUCTS[selected];
+      const result = await verifyTx(txid, p.price);
+      if (!result.ok) {
+        setStatus(result.msg, "err");
+        return;
+      }
+      $("download-link").href = p.file;
+      $("download").classList.add("show");
+      setStatus("Payment verified on Base. Your ZIP is ready below.", "ok");
+      $("download-link").focus();
+    } catch (err) {
+      setStatus("Could not verify right now: " + (err?.message || "network/RPC error") + ". The payment is still on-chain; retry after a moment.", "err");
+    } finally {
+      busy = false;
+      $("verify").disabled = false;
+    }
+  });
+
+  selectProduct("local-seo-audit-template");
+})();
+</script>
+</body>
+</html>
